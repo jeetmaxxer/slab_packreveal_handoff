@@ -21,7 +21,7 @@ const TIERS = [ 'common', 'uncommon', 'rare', 'epic' ];
 const RARITY = { common: '#7f7f7f', uncommon: '#43db9c', rare: '#5c85ff', epic: '#ffc300' }; // (the site's --rarity-*)
 const NAMES = { common: 'Common', uncommon: 'Uncommon', rare: 'Rare', epic: 'Legendary' }; // (the design's names: the site's top tier is its Legendary)
 const GRADERS = { PSA: 'PSA', CGC: 'CGC', Beckett: 'BGS', BGS: 'BGS', SGC: 'SGC' };
-const BUYBACK = 0.85, PRICE = 50; // (what a card sells back for, as a share of its value; what a pack costs)
+const BUYBACK = 0.85, PRICE = 50; // (what a card sells back for, as a share of its value; what a pack costs, unless it is said)
 
 const esc = text => String( text ).replace( /[&<>"']/g, c => `&#${ c.charCodeAt( 0 ) };` );
 const money = value => `$${ Number.isInteger( value ) ? value : value.toFixed( 2 ) }`;
@@ -63,10 +63,10 @@ export function cardLabel( card ) {
  * @param {HTMLElement} stage - where the opening plays (its `iframe` is faded out as the card comes)
  * @param {HTMLElement} details - where the card's details go
  * @param {object} card
- * @param {{ onAgain?: Function, onSell?: Function }} [actions]
+ * @param {{ onAgain?: Function, onSell?: Function, price?: number }} [actions] - `price`: what the pack costs, $ (for "Unpack again")
  * @return {{ remove(): void }}
  */
-export function showCard( stage, details, card, { onAgain, onSell } = {} ) {
+export function showCard( stage, details, card, { onAgain, onSell, price = PRICE } = {} ) {
 
 	const rank = Math.max( 0, TIERS.indexOf( card.tier ) ), tc = RARITY[ card.tier ] ?? RARITY.common;
 	const height = stage.clientHeight, slabH = SLAB_HEIGHT * height, still = matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -133,7 +133,7 @@ export function showCard( stage, details, card, { onAgain, onSell } = {} ) {
 	result.className = 'stage-officials';
 	result.innerHTML = `<div class="oc-head"><h3 class="oc-name">${ esc( title ) }</h3><p class="oc-line">${ esc( line ) }</p></div>
 		<div class="oc-facts"><span class="oc-tag oc-tier" data-rarity="${ esc( card.tier ) }"><i aria-hidden="true"></i>${ NAMES[ card.tier ] ?? esc( card.tier ) }</span><span class="oc-tag oc-price"><span class="sr-only">Insured value </span>${ money( card.value ) }</span></div>
-		<div class="oc-actions"><button type="button" class="oc-button oc-quiet" data-share>Share</button><div class="contents" data-sale><button type="button" class="oc-button" data-sell>Sell ${ money( sell ) }</button></div><div class="contents" data-again><button type="button" class="oc-button" data-unpack-again>Unpack again ${ money( PRICE ) }</button></div></div>`;
+		<div class="oc-actions"><button type="button" class="oc-button oc-quiet" data-share>Share</button><div class="contents" data-sale><button type="button" class="oc-button" data-sell>Sell ${ money( sell ) }</button></div><div class="contents" data-again><button type="button" class="oc-button" data-unpack-again>Unpack again ${ money( price ) }</button></div></div>`;
 	result.querySelector( '[data-sell]' ).addEventListener( 'click', e => {
 
 		e.currentTarget.disabled = true;

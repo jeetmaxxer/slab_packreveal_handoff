@@ -9,7 +9,7 @@ The pack opening the SLAB site plays for the **officials** (`Officials (by rarit
 | Rare | Default 3D unpacking (`default-3d-unpacking-slab4.mp4`) | `bg-rare.mp4` |
 | Epic (shown as "Legendary") | Default 3D unpacking | `bg-legendary.mp4` |
 
-There are three packs, each with its own pair of openings: the **standard** pack (`…-standard.mp4`), the **vintage** pack (`…-vintage.mp4`, its own page on the site) and the **$250** pack (`…-p250.mp4`, "Pokemon 250": $250 a pack, the standard's backgrounds). The demo's **Pack** menu switches between them, and "Unpack again" shows the pack's own price (`PRICES` in `demo.js`, `price` in `showCard`); on a page, pick the pair in the frame's URL (`clip=default-3d-unpacking-vintage&low=middle-tear-top-down-2-rips-vintage`). The vintage pack also has its own backgrounds, `unveil/bg-vintage-<tier>.mp4`: the same backgrounds as pixel art, with retro pixel particles and effects in them (stars, streaks, shockwaves at the rips, shards, halos, confetti, fireworks, coins, more the rarer). They're pre-recorded (960 × 540), so nothing is drawn at runtime. They fade in and out as dissolving pixels recorded in the video, so the page shows them at full opacity rather than fading them again (`baked` in `demo.js`).
+There are three packs, each with its own pair of openings: the **standard** pack (`…-standard.mp4`), the **vintage** pack (`…-vintage.mp4`, its own page on the site) and the **$250** pack (`…-p250.mp4`, "Pokemon 250": $250 a pack, the standard's backgrounds). The demo's **Pack** menu switches between them, and "Unpack again" shows the pack's own price (`PRICES` in `demo.js`, `price` in `showCard`); on a page, pick the pair in the frame's URL (`clip=default-3d-unpacking-vintage&low=middle-tear-top-down-2-rips-vintage`). The vintage pack also has its own backgrounds, `unveil/bg-vintage-<tier>.mp4`: the same backgrounds as pixel art, with retro pixel particles and effects in them (stars, streaks, shockwaves at the rips, shards, halos, confetti, fireworks, coins, more the rarer). They're pre-recorded at 1920 × 1080 (each art pixel an 8 × 8 block, so they stay sharp on a full-HD stage), so nothing is drawn at runtime. They fade in and out as dissolving pixels recorded in the video, so the page shows them at full opacity rather than fading them again (`baked` in `demo.js`).
 
 Both openings start the same way: the sealed pack is held for 0.5 s, trembling over a white light, so the rarity isn't given away until the opening itself starts.
 
@@ -85,10 +85,10 @@ Then open the printed address, pick a rarity and press **Open**.
 | `unveil/bg-legendary.mp4` | 1.17 MB |
 | `unveil/bg-rare.mp4` | 912 KB |
 | `unveil/bg-uncommon.mp4` | 899 KB |
-| `unveil/bg-vintage-common.mp4` | 761 KB |
-| `unveil/bg-vintage-legendary.mp4` | 1.57 MB |
-| `unveil/bg-vintage-rare.mp4` | 1.22 MB |
-| `unveil/bg-vintage-uncommon.mp4` | 1.19 MB |
+| `unveil/bg-vintage-common.mp4` | 1.46 MB |
+| `unveil/bg-vintage-legendary.mp4` | 2.64 MB |
+| `unveil/bg-vintage-rare.mp4` | 2.03 MB |
+| `unveil/bg-vintage-uncommon.mp4` | 2.12 MB |
 | `unveil/clips.js` | 3 KB |
 | `unveil/default-3d-unpacking-p250.mp4` | 2.83 MB |
 | `unveil/default-3d-unpacking-standard.mp4` | 2.88 MB |

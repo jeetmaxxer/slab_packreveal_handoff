@@ -34,6 +34,9 @@ function loadBackdrops( pack ) {
 }
 loadBackdrops( $( 'pack' ).value );
 
+// (what each pack costs, $: "Unpack again" says so)
+const PRICES = { standard: 50, vintage: 50, p250: 250 };
+
 // (the pack's cards, by tier: one of them is the card a pack gives)
 const CARDS = fetch( './cards.json' ).then( response => response.json() );
 let shown = null;
@@ -131,7 +134,7 @@ addEventListener( 'message', e => {
 
 			const pool = cards[ tier ] ?? [];
 			shown?.remove();
-			shown = showCard( stage, $( 'details' ), pool[ Math.floor( Math.random() * pool.length ) ], { onAgain: () => $( 'open' ).click() } );
+			shown = showCard( stage, $( 'details' ), pool[ Math.floor( Math.random() * pool.length ) ], { onAgain: () => $( 'open' ).click(), price: PRICES[ $( 'pack' ).value ] } );
 
 		} );
 
@@ -152,7 +155,7 @@ $( 'open' ).addEventListener( 'click', () => {
 
 } );
 
-// (the pack: each has its own two openings, `-standard` and `-vintage`; the frame is loaded again with the other pair)
+// (the pack: each has its own two openings, `-standard`, `-vintage` and `-p250`; the frame is loaded again with the other pair)
 $( 'pack' ).addEventListener( 'change', () => {
 
 	shown?.remove();

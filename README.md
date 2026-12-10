@@ -4,14 +4,26 @@ The pack opening the SLAB site plays for the **officials** (`Officials (by rarit
 
 | Rarity | Opening | Background |
 | --- | --- | --- |
-| Common | Middle tear top-down, 2 rips (`middle-tear-top-down-2-rips-slab4.mp4`) | `bg-common.mp4` |
+| Common | Middle tear top-down, 2 rips (`middle-tear-top-down-2-rips-<pack>.mp4`: the rip starts at the top middle) | `bg-common.mp4` |
 | Uncommon | Middle tear top-down, 2 rips | `bg-uncommon.mp4` |
-| Rare | Default 3D unpacking (`default-3d-unpacking-slab4.mp4`) | `bg-rare.mp4` |
+| Rare | Default 3D unpacking (`default-3d-unpacking-<pack>.mp4`) | `bg-rare.mp4` |
 | Epic (shown as "Legendary") | Default 3D unpacking | `bg-legendary.mp4` |
 
-There are three packs, each with its own pair of openings: the **standard** pack (`…-standard.mp4`), the **vintage** pack (`…-vintage.mp4`, its own page on the site) and the **$250** pack (`…-p250.mp4`, "Pokemon 250": $250 a pack, the standard's backgrounds). The demo's **Pack** menu switches between them, and "Unpack again" shows the pack's own price (`PRICES` in `demo.js`, `price` in `showCard`); on a page, pick the pair in the frame's URL (`clip=default-3d-unpacking-vintage&low=middle-tear-top-down-2-rips-vintage`). The vintage pack also has its own backgrounds, `unveil/bg-vintage-<tier>.mp4`: the same backgrounds as pixel art, with retro pixel particles and effects in them (stars, streaks, shockwaves at the rips, shards, halos, confetti, fireworks, coins, more the rarer). They're pre-recorded (960 × 540), so nothing is drawn at runtime. They fade in and out as dissolving pixels recorded in the video, so the page shows them at full opacity rather than fading them again (`baked` in `demo.js`).
+There are three packs, each with its own pair of openings: the **standard** pack (`…-standard.mp4`), the **vintage** pack (`…-vintage.mp4`, its own page on the site) and the **$250** pack (`…-p250.mp4`, "Pokemon 250": $250 a pack, the standard's backgrounds). The demo's **Pack** menu switches between them, and "Unpack again" shows the pack's own price (`PRICES` in `demo.js`, `price` in `showCard`); on a page, pick the pair in the frame's URL (`clip=default-3d-unpacking-vintage&low=middle-tear-top-down-2-rips-vintage`). The vintage pack also has its own backgrounds, `unveil/bg-vintage-<tier>.mp4`: the same backgrounds as pixel art, with retro pixel particles and effects in them (stars, streaks, shockwaves at the rips, shards, halos, confetti, fireworks, coins, more the rarer). They're pre-recorded at 1920 × 1080 (each art pixel an 8 × 8 block, so they stay sharp on a full-HD stage), so nothing is drawn at runtime. They fade in and out as dissolving pixels recorded in the video, so the page shows them at full opacity rather than fading them again (`baked` in `demo.js`).
 
-Both openings start the same way: the sealed pack is held for 0.5 s, trembling over a white light, so the rarity isn't given away until the opening itself starts.
+Both openings start the same way: the sealed pack is held for 0.5 s, trembling over a white light, so the rarity isn't given away until the opening itself starts. The card seen through the tear is the official Pokémon card back.
+
+## Every opening in every format
+
+Each pack's two openings come in three versions:
+
+| Version | Where | What it is | Plays in |
+| --- | --- | --- | --- |
+| **Packed MP4** (what the site and the demo use) | `unveil/<opening>-<pack>.mp4` | H.264; each frame is the scene over black on top and its transparency as white on black below. `src/player/AlphaVideo.js` turns that into a transparent picture in WebGL. | Every browser, Safari and iPhone included |
+| **Transparent WebM** | `videos/<pack>/<opening>-<pack>.webm` | VP9 with a real alpha channel (straight alpha, the page's soft edges baked in). Drop it in a `<video>` over anything, no WebGL needed. | Chrome, Edge, Firefox, Android. **Not Safari**: Safari doesn't support WebM transparency (older versions don't play WebM at all), so use the packed MP4 there |
+| **Plain MP4** | `videos/<pack>/<opening>-<pack>-plain.mp4` | H.264, the opening over black, no transparency. For previews, editing or sharing. | Everywhere |
+
+`<opening>` is `middle-tear-top-down-2-rips` or `default-3d-unpacking`, and `<pack>` is `standard`, `vintage` or `p250`. The middle tear is 1080 × 1440 and the default 3D unpacking is 1682 × 1080, both at 60 fps, each 2 to 3 MB. A Safari-ready transparent file (HEVC with alpha) can only be encoded on a Mac (`avconvert` or `ffmpeg -c:v hevc_videotoolbox -alpha_quality 0.75`, from the WebM), and the packed MP4 already covers Safari.
 
 Live: https://3jsspace.vercel.app (the pack page starts on the officials).
 
@@ -28,7 +40,7 @@ Then open the printed address, pick a rarity and press **Open**.
 ## How it fits together
 
 - **`unveil/video.html`** (with `video.js`) is the opening, meant to sit in an `<iframe>` over the stage with a transparent background. Its URL picks the two videos:
-  `unveil/video.html?clip=default-3d-unpacking-slab4&low=middle-tear-top-down-2-rips-slab4&split=rare&intro=500&pace=0.85`
+  `unveil/video.html?clip=default-3d-unpacking-standard&low=middle-tear-top-down-2-rips-standard&split=rare&intro=500&pace=0.85`
   - `clip` plays for `split` (rare) and up; `low` plays below it.
   - `intro` is the shared start, in ms.
   - `pace` is the speed both were made at.
@@ -85,10 +97,10 @@ Then open the printed address, pick a rarity and press **Open**.
 | `unveil/bg-legendary.mp4` | 1.17 MB |
 | `unveil/bg-rare.mp4` | 912 KB |
 | `unveil/bg-uncommon.mp4` | 899 KB |
-| `unveil/bg-vintage-common.mp4` | 761 KB |
-| `unveil/bg-vintage-legendary.mp4` | 1.57 MB |
-| `unveil/bg-vintage-rare.mp4` | 1.22 MB |
-| `unveil/bg-vintage-uncommon.mp4` | 1.19 MB |
+| `unveil/bg-vintage-common.mp4` | 1.46 MB |
+| `unveil/bg-vintage-legendary.mp4` | 2.64 MB |
+| `unveil/bg-vintage-rare.mp4` | 2.03 MB |
+| `unveil/bg-vintage-uncommon.mp4` | 2.12 MB |
 | `unveil/clips.js` | 3 KB |
 | `unveil/default-3d-unpacking-p250.mp4` | 2.83 MB |
 | `unveil/default-3d-unpacking-standard.mp4` | 2.88 MB |

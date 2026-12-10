@@ -165,8 +165,7 @@ $( 'pack' ).addEventListener( 'change', () => {
 	buttons();
 	const pack = $( 'pack' ).value, url = new URL( frame.src );
 	loadBackdrops( pack );
-	url.searchParams.set( 'clip', `default-3d-unpacking-${ pack }` );
-	url.searchParams.set( 'low', `middle-tear-top-down-2-rips-${ pack }` );
+	url.searchParams.set( 'clip', `middle-tear-top-down-2-rips-${ pack }` ); // (every rarity: the rip from the top middle)
 	frame.src = url.href;
 
 } );

@@ -20,12 +20,12 @@ const BACKDROP = ( tier, charge, impact, flash, end, reveal, fade, loop = null )
 	tier, url: new URL( `../../unveil/bg-${ tier }.mp4`, import.meta.url ).href, loopUrl: new URL( `../../unveil/bg-${ tier }-loop.mp4`, import.meta.url ).href,
 	charge: charge / 30, impact: impact / 30, flash: flash / 30, loop: loop && loop / 30, end: end / 30, reveal, fade,
 } );
-const LOW = 1.8667 - 0.25, HIGH = 2.0901;
+const LOW = 1.8667 - 0.25; // (`reveal`: the middle tear's time to its card from where the officials start it; every rarity opens with it since 2026-12-10, where rare and epic had the default's 2.0901)
 export const BACKDROPS = [ // (by rank: common, uncommon, rare, epic)
 	BACKDROP( 'common', 18, 47, 68, 111, LOW, { in: [ 0, 0, 67, 124, 171, 207, 234, 249 ], out: [ 253, 247, 236, 221, 202, 179, 152, 120, 84, 44, 0 ], from: 101 } ),
 	BACKDROP( 'uncommon', 18, 49, 69, 111, LOW, { in: [ 0, 0, 67, 124, 171, 207, 234, 249 ], out: [ 253, 247, 236, 221, 202, 179, 152, 120, 84, 44, 0 ], from: 101 } ),
-	BACKDROP( 'rare', 15, 45, 61, 97, HIGH, { in: [ 0, 0, 76, 139, 188, 224, 246 ], out: [ 252, 245, 232, 214, 191, 163, 130, 92, 48, 0 ], from: 88 } ),
-	BACKDROP( 'legendary', 18, 55, 72, 111, HIGH, { in: [ 0, 0, 67, 124, 171, 207, 234, 249 ], out: [ 252, 245, 232, 214, 191, 163, 130, 92, 48, 0 ], from: 102 } ),
+	BACKDROP( 'rare', 15, 45, 61, 97, LOW, { in: [ 0, 0, 76, 139, 188, 224, 246 ], out: [ 252, 245, 232, 214, 191, 163, 130, 92, 48, 0 ], from: 88 } ),
+	BACKDROP( 'legendary', 18, 55, 72, 111, LOW, { in: [ 0, 0, 67, 124, 171, 207, 234, 249 ], out: [ 252, 245, 232, 214, 191, 163, 130, 92, 48, 0 ], from: 102 } ),
 ];
 
 // (a background's opacity at a time, s: its own fade in and out; and over its dark charge it rises out
